@@ -35,26 +35,45 @@ Command: fromelf --bin projectname.axf --output filename.bin
 ⮚	Check the project folder for the generated .Bin file.
 
 # ADD FILES:
-Target1:
-Source group1:
-Startuplpc17xx.s, main.c (t), delay.c (t), systemlpc17xx.c (t), gpio.c (t)
-Header:
-Delay.h, stdutils.h, gpioi.h
+   Target1:
+   Source group1:
+   Startuplpc17xx.s, main.c (t), delay.c (t), systemlpc17xx.c (t), gpio.c (t)
+   Header:
+   Delay.h, stdutils.h, gpioi.h
 
 # PIN DIAGRAM :
- 
+ <img width="905" height="586" alt="image" src="https://github.com/user-attachments/assets/f698e0b6-4c94-4db9-bc78-a9d0df323002" />
+
 
 # CIRCUIT DIAGRAM:
- 
+ <img width="835" height="455" alt="image" src="https://github.com/user-attachments/assets/236496be-08f2-489d-b6d2-30cbe3ca46c4" />
+
  
 # PROGRAM:
-
+   #include <lpc17xx.h>
+   #include "delay.h" //User defined library which conatins the delay routines #include "gpio.h"
+   #define LED P1_29 // Led is connected to P1.29
+   /* start the main program */ int main()
+   {
+   SystemInit(); //Clock and PLL configuration
+   GPIO_PinFunction(LED,PINSEL_FUNC_0); // Configure Pin for Gpio
+   GPIO_PinDirection(LED,OUTPUT); // Configure the pin as OUTPUT GPIO_PinWrite(LED,LOW);
+   while(1)
+   {
+   /* Turn On all the leds and wait for 100ms */
+   
+   GPIO_PinWrite(LED,HIGH); // Make all the Port pin as high
+   DELAY_ms(100);
+   GPIO_PinWrite(LED,LOW); // Make all the Port pin as low DELAY_ms(100);
+   }
+   }
 
  
 # Output:
+<img width="438" height="594" alt="image" src="https://github.com/user-attachments/assets/f817919f-88f4-45bb-907e-b6e22bede0bd" />
 
-
-
+# RESULT:
+The experiment on toggling an LED with the ARM LPC1768 microcontroller was successfully performed. The LED flashed ON and OFF at regular intervals as programmed, confirming correct interfacing and functioning of the GPIO operations. The code compiled without errors, and all hardware connections were verified to work as expected. The experiment demonstrated the basic use of GPIO for output and timing control using software delays.
 
 
 
